@@ -107,6 +107,7 @@ def optimize_by_continuous_asha(
         Callable[[TrialReport, List[TrialReport], List[RungHeap]], bool]
     ] = None,
     monitor: Any = None,
+    history_window: Optional[int] = None,
 ) -> StudyResult:
     _objective = parse_iterative_objective(objective)
     _monitor = parse_monitor(monitor)
@@ -117,6 +118,7 @@ def optimize_by_continuous_asha(
         study_early_stop=study_early_stop,
         trial_early_stop=trial_early_stop,
         monitor=_monitor,
+        history_window=history_window,
     )
     path = os.path.join(checkpoint_path, str(uuid4()))
     fs, uri = fsspec.core.url_to_fs(path)
